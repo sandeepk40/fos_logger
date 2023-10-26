@@ -31,12 +31,6 @@ void main() {
     expect(Logger.environment, LoggerEnvironment.dev);
   });
 
-  test("Test setup log file name", () {
-    LoggerImpl loggerImpl = LoggerImpl();
-    String fileName = loggerImpl.loggerFileName();
-    expect(fileName.isNotEmpty, true);
-  });
-
   test("Test log method called from app uat", () {
     LoggerImpl loggerImpl = LoggerImpl();
     loggerImpl.log(

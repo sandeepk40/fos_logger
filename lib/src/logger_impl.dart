@@ -1,6 +1,8 @@
+import "dart:io";
+
 import "package:flutter/cupertino.dart";
 import "package:flutter_logs/flutter_logs.dart";
-
+import "package:path_provider/path_provider.dart";
 import "logger_enums.dart";
 
 class Logger {
@@ -31,6 +33,20 @@ class Logger {
     }
   }
 
+  static Future<String?> getLogPath() async {
+    Directory? externalDirectory;
+    if (Platform.isIOS) {
+      externalDirectory = await getApplicationSupportDirectory();
+    } else {
+      externalDirectory = await getExternalStorageDirectory();
+    }
+    if (externalDirectory == null) return null;
+    externalDirectory = Directory("${externalDirectory.path}/Logs");
+    List<FileSystemEntity> files = externalDirectory.listSync();
+    if (files.isNotEmpty) return files.first.path;
+    return null;
+  }
+
   @visibleForTesting
   static void setLoggerMock() {
     logEnabled = false;
@@ -51,11 +67,9 @@ class LoggerImpl {
         ],
         timeStampFormat: TimeStampFormat.TIME_FORMAT_24_FULL,
         directoryStructure: DirectoryStructure.SINGLE_FILE_FOR_DAY,
-        logTypesEnabled: [_loggerFileName()],
         logFileExtension: LogFileExtension.LOG,
         logsWriteDirectoryName: "FOSLogs",
-        logsExportDirectoryName: "FOSLogs/Exported",
-        debugFileOperations: false);
+        logsExportDirectoryName: "FOSLogs/Exported");
   }
 
   void log(
@@ -84,17 +98,5 @@ class LoggerImpl {
         FlutterLogs.logErrorTrace("FOS", module, message, error ?? Error());
         break;
     }
-  }
-
-  String _loggerFileName() {
-    DateTime today = DateTime.now();
-    String dateSlug =
-        "${today.year.toString()}-${today.month.toString().padLeft(2, '0')}-${today.day.toString().padLeft(2, '0')}-${today.hour.toString()}-${today.minute.toString()}-${today.second.toString()}";
-    return dateSlug;
-  }
-
-  @visibleForTesting
-  String loggerFileName() {
-    return _loggerFileName();
   }
 }
