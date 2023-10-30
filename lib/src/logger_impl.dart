@@ -37,11 +37,14 @@ class Logger {
     Directory? externalDirectory;
     if (Platform.isIOS) {
       externalDirectory = await getApplicationSupportDirectory();
-    } else {
+      externalDirectory = Directory("${externalDirectory.path}/Logs");
+    } else if (Platform.isAndroid) {
       externalDirectory = await getExternalStorageDirectory();
+      if (externalDirectory == null) return null;
+      externalDirectory = Directory("${externalDirectory.path}/FOSLogs/Logs");
+    } else {
+      return null;
     }
-    if (externalDirectory == null) return null;
-    externalDirectory = Directory("${externalDirectory.path}/Logs");
     List<FileSystemEntity> files = externalDirectory.listSync();
     if (files.isNotEmpty) return files.first.path;
     return null;

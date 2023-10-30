@@ -26,4 +26,7 @@
     <orderEntry type="library" name="Flutter Plugins" level="project" />
     <orderEntry type="library" name="Dart Packages" level="project" />
   </component>
+  <component name="SonarLintModuleSettings">
+    <option name="uniqueId" value="4c33f4ca-76ea-4dc4-a4c7-acb50c3289ce" />
+  </component>
 </module>
