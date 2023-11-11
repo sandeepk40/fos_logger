@@ -47,6 +47,7 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+*.iml
 .flutter-plugins
 .flutter-plugins-dependencies
 /pubspec.lock
