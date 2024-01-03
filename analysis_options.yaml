@@ -37,6 +37,9 @@ analyzer:
     avoid_positional_boolean_parameters: warning
     avoid_escaping_inner_quotes: warning
     unnecessary_statements: warning
+    implementation_imports: warning
+    directives_ordering: warning
+    prefer_final_fields: warning
   #    depend_on_referenced_packages: error // Will be enabled soon
   exclude:
     - "**.g.dart"
@@ -79,4 +82,7 @@ linter:
     - avoid_positional_boolean_parameters
     - avoid_escaping_inner_quotes
     - unnecessary_statements
+    - implementation_imports
+    - directives_ordering
+    - prefer_final_fields
 #    - depend_on_referenced_packages
