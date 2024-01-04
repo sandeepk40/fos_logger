@@ -62,7 +62,6 @@ class MockLoggerImpl extends _i1.Mock implements _i2.LoggerImpl {
         returnValueForMissingStub: null,
       );
 
-  @override
   String loggerFileName() => (super.noSuchMethod(
         Invocation.method(
           #loggerFileName,

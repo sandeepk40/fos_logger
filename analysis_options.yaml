@@ -40,7 +40,13 @@ analyzer:
     implementation_imports: warning
     directives_ordering: warning
     prefer_final_fields: warning
-  #    depend_on_referenced_packages: error // Will be enabled soon
+    depend_on_referenced_packages: error
+    prefer_conditional_assignment: warning
+    prefer_typing_uninitialized_variables: warning
+    slash_for_doc_comments: warning
+    unnecessary_string_interpolations: warning
+    empty_constructor_bodies: warning
+    prefer_is_not_operator: warning
   exclude:
     - "**.g.dart"
 
@@ -85,4 +91,10 @@ linter:
     - implementation_imports
     - directives_ordering
     - prefer_final_fields
-#    - depend_on_referenced_packages
+    - prefer_conditional_assignment
+    - depend_on_referenced_packages
+    - prefer_typing_uninitialized_variables
+    - slash_for_doc_comments
+    - unnecessary_string_interpolations
+    - empty_constructor_bodies
+    - prefer_is_not_operator
