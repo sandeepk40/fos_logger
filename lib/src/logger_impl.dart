@@ -15,6 +15,10 @@ class Logger {
       required LoggerImpl impl}) async {
     _impl = impl;
     _environment = environment;
+    if (environment == LoggerEnvironment.prod) {
+      logEnabled = false;
+    }
+    await Logger.clearExistingLogFiles();
     _impl.setUpLogger();
   }
 
@@ -45,9 +49,31 @@ class Logger {
     } else {
       return null;
     }
-    List<FileSystemEntity> files = externalDirectory.listSync();
-    if (files.isNotEmpty) return files.first.path;
+    if (externalDirectory.existsSync()) {
+      List<FileSystemEntity> files = externalDirectory.listSync();
+      if (files.isNotEmpty) return files.first.path;
+    }
     return null;
+  }
+
+  static Future<void> clearExistingLogFiles() async {
+    Directory? externalDirectory;
+    if (Platform.isIOS) {
+      externalDirectory = await getApplicationSupportDirectory();
+      externalDirectory = Directory("${externalDirectory.path}/Logs");
+    } else if (Platform.isAndroid) {
+      externalDirectory = await getExternalStorageDirectory();
+      if (externalDirectory == null) return;
+      externalDirectory = Directory("${externalDirectory.path}/FOSLogs/Logs");
+    } else {
+      return;
+    }
+    if (externalDirectory.existsSync()) {
+      List<FileSystemEntity> files = externalDirectory.listSync();
+      for (FileSystemEntity eachFile in files) {
+        eachFile.delete(recursive: true);
+      }
+    }
   }
 
   @visibleForTesting
@@ -84,7 +110,8 @@ class LoggerImpl {
     switch (level) {
       case FOSLogLevel.debug:
         if (environment == LoggerEnvironment.dev ||
-            environment == LoggerEnvironment.qa) {
+            environment == LoggerEnvironment.qa ||
+            environment == LoggerEnvironment.uat) {
           FlutterLogs.logInfo("FOS", module, message);
         }
         break;
