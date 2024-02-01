@@ -1,8 +1,8 @@
 @Library('MfSharedPipeline') _
 
 buildMobileCommonsCI {
-    gitUrl = 'git@bitbucket.org:mmfss/fos-mobile-logger.git'
-    gitCredentials = 'bitbucket-auth'
+    gitUrl = 'https://bitbucket.org/mmfss/fos-mobile-logger.git'
+    gitCredentials = 'fos-jenkins-bitbucket-access-token'
     branch = 'main'
     project = 'fos'
     enableSonarScanFor = 'mobile-app'
