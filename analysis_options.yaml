@@ -47,6 +47,7 @@ analyzer:
     unnecessary_string_interpolations: warning
     empty_constructor_bodies: warning
     prefer_is_not_operator: warning
+    prefer_function_declarations_over_variables: warning
   exclude:
     - "**.g.dart"
 
@@ -98,3 +99,4 @@ linter:
     - unnecessary_string_interpolations
     - empty_constructor_bodies
     - prefer_is_not_operator
+    - prefer_function_declarations_over_variables
