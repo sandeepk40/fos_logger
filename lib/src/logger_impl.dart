@@ -17,8 +17,8 @@ class Logger {
     _environment = environment;
     if (environment == LoggerEnvironment.prod) {
       logEnabled = false;
+      await Logger.clearExistingLogFiles();
     }
-    await Logger.clearExistingLogFiles();
     _impl.setUpLogger();
   }
 

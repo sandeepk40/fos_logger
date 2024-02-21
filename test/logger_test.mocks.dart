@@ -61,14 +61,6 @@ class MockLoggerImpl extends _i1.Mock implements _i2.LoggerImpl {
         ),
         returnValueForMissingStub: null,
       );
-
-  String loggerFileName() => (super.noSuchMethod(
-        Invocation.method(
-          #loggerFileName,
-          [],
-        ),
-        returnValue: '',
-      ) as String);
 }
 
 /// A class which mocks [FlutterLogs].

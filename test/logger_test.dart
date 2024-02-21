@@ -32,7 +32,7 @@ void main() {
   });
 
   test("Test log method called from app uat", () {
-    LoggerImpl loggerImpl = LoggerImpl();
+    MockLoggerImpl loggerImpl = MockLoggerImpl();
     loggerImpl.log(
         level: FOSLogLevel.debug,
         module: "test",
