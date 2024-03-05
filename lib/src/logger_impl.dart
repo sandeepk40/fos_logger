@@ -81,6 +81,10 @@ class Logger {
     logEnabled = false;
   }
 
+  static void disableLogger() {
+    logEnabled = false;
+  }
+
   @visibleForTesting
   static LoggerEnvironment get environment => Logger._environment;
 }
