@@ -3,7 +3,7 @@
 buildMobileCommonsCI {
     gitUrl = 'https://bitbucket.org/mmfss/fos-mobile-logger.git'
     gitCredentials = 'fos-jenkins-bitbucket-access-token'
-    branch = 'main'
+    branch = 'release/dev'
     project = 'fos'
     enableSonarScanFor = 'mobile-app'
     enableCoverage = true
