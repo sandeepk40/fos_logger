@@ -1,6 +1,6 @@
 @Library('MfSharedPipeline') _
 
-buildMobileCommonsCI {
+buildMobileCommonsCI_oldflutterversion {
     gitUrl = 'https://bitbucket.org/mmfss/fos-mobile-logger.git'
     gitCredentials = 'fos-jenkins-bitbucket-access-token'
     branch = 'main'
