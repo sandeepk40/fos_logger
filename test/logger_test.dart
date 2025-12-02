@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_logs/flutter_logs.dart";
 import "package:flutter_test/flutter_test.dart";
-import "package:logger/logger.dart";
+import "package:fos_logger/logger.dart";
 import "package:mockito/annotations.dart";
 import "package:mockito/mockito.dart";
 
